@@ -1,179 +1,128 @@
-// app/LoginScreen.tsx
-import { icons } from "@/constants/icons";
-// import AsyncStorage from "@react-native-async-storage/async-storage";
-import React, { useState } from "react";
+import { router } from "expo-router";
+import { useState } from "react";
 import {
-  ActivityIndicator,
   Image,
-  ScrollView,
+  ImageBackground,
+  KeyboardAvoidingView, // 👈 Import KeyboardAvoidingView
+  Platform,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-// import { useAuth } from "./context/AuthContext";
 
-const SignupScreen = () => {
-  //   const { login, user } = useAuth();
+export default function SignupScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
-  const [isCheckingStorage, setIsCheckingStorage] = useState(true);
+  const [loading, setLoading] = useState(false);
 
-  // Check for stored user data on component mount
-  //   useEffect(() => {
-  //     checkStoredUser();
-  //   }, []);
+  const handleSignup = async () => {
+    setLoading(true);
+    setError("");
 
-  //   const checkStoredUser = async () => {
-  //     try {
-  //       const storedUser = await AsyncStorage.getItem("userData");
-  //       if (storedUser) {
-  //         const userData = JSON.parse(storedUser);
-  //         console.log("Found stored user:", userData);
-  //         // redirectBasedOnRole(userData.role);
-  //       }
-  //     } catch (error) {
-  //       console.error("Error checking stored user:", error);
-  //     } finally {
-  //       setIsCheckingStorage(false);
-  //     }
-  //   };
+    // if (!email || !password || !confirmPassword) {
+    //   setError("Please fill in all fields.");
+    //   setLoading(false);
+    //   return;
+    // }
 
-  //   const storeUserData = async (userData: any) => {
-  //     try {
-  //       await AsyncStorage.setItem("userData", JSON.stringify(userData));
-  //       console.log("User data stored successfully");
-  //     } catch (error) {
-  //       console.error("Error storing user data:", error);
-  //     }
-  //   };
+    // if (password !== confirmPassword) {
+    //   setError("Passwords do not match.");
+    //   setLoading(false);
+    //   return;
+    // }
 
-  //   const handleLogin = async () => {
-  //     setError("");
-  //     setLoading(true);
-
-  //     // Simulate API call delay for better UX
-  //     await new Promise((resolve) => setTimeout(resolve, 500));
-
-  //     try {
-  //       const loggedInUser = await login(email, password);
-
-  //       if (loggedInUser) {
-  //         console.log("role", loggedInUser.role);
-
-  //         // Store user data in AsyncStorage
-  //         await storeUserData(loggedInUser);
-
-  //         // Redirect based on role
-  //         redirectBasedOnRole(loggedInUser.role);
-
-  //         setEmail("");
-  //         setPassword("");
-  //         setLoading(false);
-  //       } else {
-  //         setError("Invalid email or password. Please try again.");
-  //       }
-  //     } catch (error) {
-  //       setError("An error occurred during login. Please try again.");
-  //       console.error("Login error:", error);
-  //     }
-
-  //     setLoading(false);
-  //   };
-
-  // Show loading screen while checking stored user data
-  if (isCheckingStorage) {
-    return (
-      <SafeAreaView className="flex-1 bg-light-100 justify-center items-center">
-        <ActivityIndicator size="large" color="#0066CC" />
-        <Text className="text-gray-600 mt-4">Checking login status...</Text>
-      </SafeAreaView>
-    );
-  }
+    try {
+      // Perform signup logic here
+      // For example, call an API to create a new user
+      router.push("/SetUp"); // Navigate to SetUp after successful signup
+    } catch (error) {
+      setError("Signup failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
-    <SafeAreaView className="flex-1 bg-light-100 justify-center items-center p-6">
-      <ScrollView showsVerticalScrollIndicator={false} className="w-full">
-        <View className="w-full justify-center items-center my-8">
-          <Image
-            source={icons.logo}
-            className="w-32 h-32 mb-4"
-            resizeMode="contain"
-          />
-          <Text className="text-primary text-4xl font-bold text-center">
-            Welcome Back!
-          </Text>
-          <Text className="text-gray-600 text-lg mt-2 text-center">
-            Log in to your SafeBus account
-          </Text>
-        </View>
-
-        <View className="w-full mt-8">
-          <Text className="text-base font-semibold text-gray-700 mb-2">
-            Email
-          </Text>
-          <TextInput
-            className="w-full p-4 bg-white rounded-lg border border-gray-300 text-base"
-            placeholder="Enter your email"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            value={email}
-            onChangeText={setEmail}
-            editable={!loading}
-          />
-
-          <Text className="text-base font-semibold text-gray-700 mt-4 mb-2">
-            Password
-          </Text>
-          <TextInput
-            className="w-full p-4 bg-white rounded-lg border border-gray-300 text-base"
-            placeholder="Enter your password"
-            secureTextEntry
-            value={password}
-            onChangeText={setPassword}
-            editable={!loading}
-          />
-
-          {error ? (
-            <Text className="text-red-500 text-sm mt-2 text-center">
-              {error}
+    <ImageBackground
+      source={require("../assets/images/signup.png")}
+      className="flex-1 items-center justify-center bg-primary"
+      resizeMode="cover"
+    >
+      <KeyboardAvoidingView // 👈 Add KeyboardAvoidingView here
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={{ flex: 1 }}
+      >
+        <View className="p-6 w-full h-full flex-1 item-end justify-between mb-12 ">
+          <View className="w-fit h-fit mt-12">
+            <Image
+              source={require("../assets/images/logo.png")}
+              className="w-12 h-12 opacity-35"
+              resizeMode="contain"
+            />
+          </View>
+          <View className="flex-1 justify-end items-center ">
+            <Text className="text-6xl  font-hostGrotesk text-secondary  tracking-widest leading-tight">
+              Let&apos;s Create Your Account
             </Text>
-          ) : null}
-
-          <TouchableOpacity
-            className={`w-full p-4 rounded-lg mt-8 ${loading ? "bg-gray-400" : "bg-primary"} items-center`}
-            // onPress={handleLogin}
-            disabled={loading}
-          >
-            {loading ? (
-              <ActivityIndicator color="#fff" />
-            ) : (
-              <Text className="text-white text-lg font-bold">Log In</Text>
-            )}
-          </TouchableOpacity>
-
-          <TouchableOpacity className="mt-4 items-center">
-            <Text className="text-primary text-base">Forgot Password?</Text>
-          </TouchableOpacity>
-
-          <View className="flex-row justify-center mt-6">
-            <Text className="text-gray-600 text-base">
-              Don&apos;t have an account?{" "}
+            <Text className="text-2xl font-hostGrotesk text-white mb-2 mt-6 text-start w-full pl-2">
+              Email
             </Text>
-            <Text
-              className="text-primary text-base font-semibold"
-              //   onPress={() => router.push("/SignUpMenuScreen")}
+            <TextInput
+              value={email}
+              onChangeText={setEmail}
+              className="bg-[#0d0c1b] p-4 rounded-full w-full"
+              placeholder="Enter your email"
+              placeholderTextColor="#ccc"
+              keyboardType="email-address"
+            />
+            <Text className="text-2xl font-hostGrotesk text-white mb-2 mt-6 text-start w-full pl-2">
+              Password
+            </Text>
+            <TextInput
+              value={password}
+              onChangeText={setPassword}
+              className="bg-[#0d0c1b] p-4 rounded-full w-full"
+              placeholder="Enter your password"
+              placeholderTextColor="#ccc"
+              secureTextEntry
+            />
+            <Text className="text-2xl font-hostGrotesk text-white mb-2 mt-6 text-start w-full pl-2">
+              Confirm Password
+            </Text>
+            <TextInput
+              value={confirmPassword}
+              onChangeText={setConfirmPassword}
+              className="bg-[#0d0c1b] p-4 rounded-full w-full "
+              placeholder="Enter your confirm password"
+              placeholderTextColor="#ccc"
+              secureTextEntry
+            />
+            <TouchableOpacity
+              className="bg-secondary p-4 w-full rounded-full mt-10"
+              onPress={() => {
+                // Navigate to the next screen or perform an action
+                // router.push("/SignupScreen");
+                handleSignup();
+              }}
             >
-              Sign Up
-            </Text>
+              <Text className="text-primary text-2xl text-center font-hostGrotesk">
+                Sign Up
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity className="mt-8 flex-row items-center justify-center gap-2 ">
+              <Text className="text-white text-lg font-hostGrotesk">
+                Already have an account?
+              </Text>
+              <Text className="text-secondary text-lg font-hostGrotesk ">
+                Log In
+              </Text>
+            </TouchableOpacity>
           </View>
         </View>
-      </ScrollView>
-    </SafeAreaView>
+      </KeyboardAvoidingView>
+    </ImageBackground>
   );
-};
-
-export default SignupScreen;
+}

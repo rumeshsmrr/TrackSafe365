@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import {
   Image,
   ImageBackground,
@@ -28,7 +29,13 @@ export default function Index() {
           <Text className="text-2xl font-hostGrotesk text-white mt-4">
             Stay Game-Ready. Report, Recover, Return.
           </Text>
-          <TouchableOpacity className="bg-secondary p-4 rounded-full mt-10">
+          <TouchableOpacity
+            className="bg-secondary p-4 rounded-full mt-10"
+            onPress={() => {
+              // Navigate to the next screen or perform an action
+              router.push("/SignupScreen");
+            }}
+          >
             <Text className="text-primary text-2xl text-center font-hostGrotesk">
               Get Started
             </Text>
